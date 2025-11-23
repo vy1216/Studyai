@@ -8,45 +8,46 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 25% 98%;
-    --foreground: 240 10% 10%;
+    --background: 0 0% 100%;
+    --foreground: 240 6% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 10%;
+    --card-foreground: 240 6% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 10%;
+    --popover-foreground: 240 6% 15%;
 
-    --primary: 262 83% 58%;
+    --primary: 265 85% 64%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 20% 95%;
-    --secondary-foreground: 240 10% 20%;
+    --secondary: 220 20% 97%;
+    --secondary-foreground: 240 8% 22%;
 
-    --muted: 220 15% 92%;
-    --muted-foreground: 240 5% 45%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 240 6% 40%;
 
-    --accent: 340 82% 62%;
+    --accent: 170 85% 55%;
     --accent-foreground: 0 0% 100%;
 
-    --success: 142 71% 45%;
+    --success: 142 65% 48%;
     --success-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 78% 56%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 88%;
-    --input: 220 13% 91%;
-    --ring: 262 83% 58%;
+    --border: 220 14% 90%;
+    --input: 220 14% 92%;
+    --ring: 265 85% 64%;
     
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(340 82% 62%));
-    --gradient-hero: linear-gradient(180deg, hsl(220 25% 98%), hsl(262 83% 98%));
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 60%), hsl(210 90% 70%));
+    --gradient-hero: radial-gradient(1200px 600px at 15% -10%, hsl(262 83% 88% / 0.65), transparent), radial-gradient(900px 500px at 85% 0%, hsl(210 90% 88% / 0.55), transparent), radial-gradient(700px 400px at 70% 80%, hsl(292 84% 90% / 0.45), transparent);
+    --gradient-aura: radial-gradient(520px 320px at 20% 25%, hsl(262 83% 72% / 0.35), transparent), radial-gradient(520px 320px at 80% 20%, hsl(210 90% 72% / 0.35), transparent);
     
-    --shadow-sm: 0 2px 8px hsl(262 83% 58% / 0.08);
-    --shadow-md: 0 8px 24px hsl(262 83% 58% / 0.12);
-    --shadow-lg: 0 16px 48px hsl(262 83% 58% / 0.16);
+    --shadow-sm: 0 2px 12px hsl(240 10% 10% / 0.06);
+    --shadow-md: 0 10px 30px hsl(240 10% 10% / 0.08);
+    --shadow-lg: 0 24px 60px hsl(240 10% 10% / 0.10);
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -120,5 +121,27 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: Inter, "SF Pro Text", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-border/60 shadow-lg;
+  }
+  .aura {
+    background-image: var(--gradient-hero);
+  }
+  .aura-soft {
+    background-image: var(--gradient-aura);
+  }
+  .avatar-aura {
+    background: radial-gradient(140px 140px at 50% 30%, hsl(262 83% 75% / 0.85), hsl(210 90% 75% / 0.85), transparent 70%);
+  }
+  .pill {
+    @apply bg-card/80 backdrop-blur-xl rounded-3xl shadow-md border border-border/60;
+  }
+  .badge-round {
+    @apply rounded-full bg-card/90 backdrop-blur-xl shadow-md border border-border/60 flex items-center justify-center;
   }
 }

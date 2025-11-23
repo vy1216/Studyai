@@ -99,7 +99,7 @@ const Community = () => {
               <Users className="w-5 h-5" />
               <span>Community</span>
             </Link>
-            <Link to="/leaderboard" className="flex items-center gap-3 p-2 rounded-md hover:bg-muted">
+            <Link to="/leaderboard" className="flex items-center gap-3 p-2 rounded-xl hover:bg-muted">
               <Trophy className="w-5 h-5" />
               <span>Leaderboard</span>
             </Link>
@@ -128,7 +128,7 @@ const Community = () => {
         {/* Header */}
         <header className="flex items-center justify-between mb-8">
             <div className="relative w-full max-w-md">
-                <Input type="search" placeholder="Search study circles..." className="bg-muted/50 border-border rounded-full pl-10" />
+                <Input type="search" placeholder="Search study circles..." className="glass rounded-full pl-10" />
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             </div>
              <div className="flex items-center gap-4">
@@ -137,7 +137,7 @@ const Community = () => {
                 <Button variant="ghost" className="rounded-full">Computer Science</Button>
                 <Button variant="ghost" className="rounded-full">AI/ML</Button>
                 <Button variant="ghost" className="rounded-full">Web Dev</Button>
-                <Button onClick={handleSignOut} className="bg-primary hover:bg-primary/90 rounded-full flex items-center gap-2">
+                <Button onClick={handleSignOut} className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full flex items-center gap-2">
                     <span>Logout</span>
                     <LogOut className="w-4 h-4" />
                 </Button>
@@ -159,7 +159,7 @@ const Community = () => {
                     {/* Study Rooms */}
                     <section>
                         <h2 className="text-xl font-semibold mb-4">STUDY ROOMS: Live + scheduled</h2>
-                        <Card className="bg-muted/20 border-border">
+                        <Card className="glass">
                             <CardContent className="pt-6 space-y-4">
                                 <div className="flex justify-between items-center">
                                     <div>
@@ -189,7 +189,7 @@ const Community = () => {
                     {/* Community Feed */}
                     <section>
                         <h2 className="text-xl font-semibold mb-4">COMMUNITY FEED</h2>
-                         <Card className="bg-muted/20 border-border">
+                         <Card className="glass">
                             <CardContent className="pt-6">
                                 <p className="text-sm text-muted-foreground mb-4">Say hi to your cohort or drop a blocker.</p>
                                 <Input placeholder="Share an update" className="bg-background mb-2" />

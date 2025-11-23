@@ -38,8 +38,9 @@ const Help = () => {
       } else {
         next.push({ name: "Backend", status: "error", detail: `HTTP ${res.status}` });
       }
-    } catch (e: any) {
-      next.push({ name: "Backend", status: "error", detail: String(e?.message || e) });
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : typeof e === 'string' ? e : String(e);
+      next.push({ name: "Backend", status: "error", detail: msg });
     }
     try {
       const res = await fetch("http://localhost:3002/api/messages", {
@@ -53,8 +54,9 @@ const Help = () => {
       } else {
         next.push({ name: "AI Model", status: "error", detail: `HTTP ${res.status}` });
       }
-    } catch (e: any) {
-      next.push({ name: "AI Model", status: "error", detail: String(e?.message || e) });
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : typeof e === 'string' ? e : String(e);
+      next.push({ name: "AI Model", status: "error", detail: msg });
     }
     setDiagnostics(next);
   };
@@ -95,12 +97,26 @@ const Help = () => {
     if (!supabase) { setUploadResult("Supabase not configured"); setUploading(false); return; }
     try {
       const filePath = `help-uploads/${Date.now()}_${selectedFile.name}`;
-      const { error } = await supabase.storage.from('uploads').upload(filePath, selectedFile, { upsert: true });
+      const { error } = await supabase.storage.from('uploads').upload(filePath, selectedFile);
       if (error) throw error;
       const { data } = supabase.storage.from('uploads').getPublicUrl(filePath);
-      setUploadResult(`Uploaded: ${selectedFile.name}  url ${data.publicUrl}`);
-    } catch (e) {
-      setUploadResult("Upload failed");
+      try {
+        const form = new FormData();
+        form.append('file', selectedFile);
+        const res = await fetch("http://localhost:3002/api/upload", { method: 'POST', body: form });
+        if (res.ok) {
+          const js = await res.json();
+          setUploadResult(`Uploaded: ${selectedFile.name}  url ${data.publicUrl}  indexedId ${js.id}`);
+        } else {
+          setUploadResult(`Uploaded: ${selectedFile.name}  url ${data.publicUrl}  indexing failed`);
+        }
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : typeof e === 'string' ? e : String(e);
+        setUploadResult(`Uploaded: ${selectedFile.name}  url ${data.publicUrl}  indexing error: ${msg}`);
+      }
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : typeof e === 'string' ? e : String(e);
+      setUploadResult(`Upload failed: ${msg}`);
     } finally {
       setUploading(false);
       setSelectedFile(null);
@@ -108,8 +124,8 @@ const Help = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex">
-      <aside className="w-64 bg-muted/20 p-6 flex flex-col justify-between">
+    <div className="min-h-screen bg-background text-foreground flex aura">
+      <aside className="w-64 glass aura-soft p-6 flex flex-col justify-between">
         <div>
           <div className="mb-10">
             <p className="text-xs text-muted-foreground">NOW VIEWING</p>
@@ -137,7 +153,7 @@ const Help = () => {
           <h2 className="font-semibold mb-4">Diagnostics</h2>
           <div className="grid md:grid-cols-3 gap-4">
             {diagnostics.map((d, i) => (
-              <Card key={i} className="bg-muted/20 border-border">
+              <Card key={i} className="glass">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     {d.status === "ok" && <CheckCircle className="w-4 h-4 text-green-500" />}
@@ -157,7 +173,7 @@ const Help = () => {
 
         <section>
           <h2 className="font-semibold mb-4">Test Upload</h2>
-          <Card className="bg-muted/20 border-border">
+          <Card className="glass">
             <CardContent className="pt-6 space-y-3">
               <div className="flex items-center gap-3">
                 <Input type="file" onChange={handleFileChange} />
@@ -170,7 +186,7 @@ const Help = () => {
 
         <section>
           <h2 className="font-semibold mb-4">Contact Support</h2>
-          <Card className="bg-muted/20 border-border">
+          <Card className="glass">
             <CardContent className="pt-6 space-y-3">
               <div className="grid md:grid-cols-2 gap-4">
                 <Input placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />

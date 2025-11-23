@@ -31,9 +31,9 @@ const Leaderboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex">
+    <div className="min-h-screen bg-background text-foreground flex aura">
       {/* Sidebar */}
-      <aside className="w-64 bg-muted/20 p-6 flex flex-col justify-between sticky top-0 h-screen">
+      <aside className="w-64 glass aura-soft p-6 flex flex-col justify-between sticky top-0 h-screen">
         <div>
           <div className="mb-10">
             <p className="text-xs text-muted-foreground">NOW VIEWING</p>
@@ -85,16 +85,16 @@ const Leaderboard = () => {
         {/* Header */}
         <header className="flex items-center justify-between mb-8">
           <div className="relative w-full max-w-xs">
-            <Input type="search" placeholder="Quick search..." className="bg-muted/50 border-border rounded-full pl-10" />
+            <Input type="search" placeholder="Quick search..." className="glass rounded-full pl-10" />
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           </div>
           <div className="flex items-center gap-4">
-            <Button onClick={handleSignOut} className="bg-primary hover:bg-primary/90 rounded-full flex items-center gap-2">
+            <Button onClick={handleSignOut} className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full flex items-center gap-2">
               <span>Logout</span>
               <LogOut className="w-4 h-4" />
             </Button>
             <Link to="/profile">
-              <div className="p-0.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full">
+              <div className="p-0.5 rounded-full avatar-aura">
                 <Avatar>
                   <AvatarImage src="/avatars/user.png" alt="User" />
                   <AvatarFallback>U</AvatarFallback>
@@ -109,7 +109,7 @@ const Leaderboard = () => {
         <div className="grid grid-cols-3 gap-8">
             {/* Left Column */}
             <div className="col-span-2 space-y-8">
-                <Card className="bg-muted/20 border-border">
+                <Card className="glass">
                     <CardHeader className="flex flex-row items-center justify-between">
                         <CardTitle>Competition ladders</CardTitle>
                         <div>
@@ -154,7 +154,7 @@ const Leaderboard = () => {
 
             {/* Right Column */}
             <div className="col-span-1 space-y-8">
-                <Card className="bg-muted/20 border-border">
+                <Card className="glass">
                     <CardHeader>
                         <CardTitle>Tournaments</CardTitle>
                     </CardHeader>
@@ -171,7 +171,7 @@ const Leaderboard = () => {
                         </div>
                     </CardContent>
                 </Card>
-                <Card className="bg-muted/20 border-border">
+                <Card className="glass">
                     <CardHeader>
                         <CardTitle>Token Wallet</CardTitle>
                     </CardHeader>
